@@ -35,7 +35,7 @@ concurrency:
 jobs:
   playwright:
     name: Playwright integration (real chromium)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Checkout
