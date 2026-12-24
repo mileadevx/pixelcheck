@@ -61,7 +61,7 @@ jobs:
         # macos-13 = Intel x64; macos-14 = Apple Silicon arm64. We run both
         # because better-sqlite3 + sharp ship distinct prebuilt binaries
         # per arch.
-        os: [ubuntu-latest, macos-13, macos-14, windows-latest]
+        os: [self-hosted, macos-13, macos-14, windows-latest]
         # Node 18 dropped from CI: vitest 4 (via rolldown) imports
         # `util.styleText` which is Node 20+. Node 18 hit EOL 2025-04.
         # `package.json` engines still says `>=18` for now; tightening
@@ -119,7 +119,7 @@ jobs:
         # across platforms; running on every matrix config is wasteful.
         # Allowlist + rationale lives in
         # docs/THIRD_PARTY_LICENSES.md.
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 20
+        if: matrix.os == 'self-hosted' && matrix.node == 20
         run: npm run license:check
 
       - name: Vendor drift check (stealth-core)
@@ -129,7 +129,7 @@ jobs:
         # check still catches drift in any environment where the canonical
         # IS present (maintainer machines, dedicated runners, etc.).
         # See ADR-032 for the vendor model and intended drift workflow.
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 20
+        if: matrix.os == 'self-hosted' && matrix.node == 20
         env:
           AUDIT_VENDOR_DRIFT_SKIP_IF_MISSING: "1"
         run: npm run check:vendor-drift
